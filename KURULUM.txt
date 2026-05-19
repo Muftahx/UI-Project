@@ -1,0 +1,121 @@
+==============================================================
+  HALI SAHA ORGANİZATÖR — KURULUM REHBERİ
+  Java Swing + MySQL masaüstü uygulaması
+==============================================================
+
+GEREKSİNİMLER
+-------------
+1) JDK 17 veya üzeri        (https://adoptium.net/)
+2) MySQL 8.x                 (en kolay yol: XAMPP — https://www.apachefriends.org/)
+3) NetBeans 21+              (https://netbeans.apache.org/)
+   (NetBeans olmadan da "ant run" ile çalışır.)
+
+
+ADIM 1 — MySQL'i başlat
+-----------------------
+XAMPP kullanıyorsan:
+  - XAMPP Control Panel'i aç
+  - "MySQL" satırında "Start" düğmesine bas
+  - Yeşil ışık yandığında hazırdır
+
+
+ADIM 2 — Veritabanını oluştur
+-----------------------------
+Tarayıcıdan aç:  http://localhost/phpmyadmin
+  - Üstteki "SQL" sekmesine tıkla
+  - Bu klasördeki "sql/schema.sql" dosyasını Not Defteri ile aç
+  - Tüm içeriği kopyala, SQL kutusuna yapıştır
+  - "Go" (sağ alt) düğmesine bas
+
+Sol menüde "halisaha_db" görünmeli, içinde 4 tablo olmalı:
+  players, teams, team_players, matches
+
+
+ADIM 3 — Veritabanı ayarlarını yaz
+----------------------------------
+"config.properties" dosyasını Not Defteri ile aç ve kendi
+MySQL bilgilerine göre düzenle:
+
+  db.host=localhost
+  db.port=3306
+  db.name=halisaha_db
+  db.user=root
+  db.password=          <-- MySQL şifren varsa buraya yaz
+
+XAMPP varsayılan kurulumunda kullanıcı "root" ve şifre boştur.
+
+
+ADIM 4 — JDBC sürücüsü
+----------------------
+"lib/" klasörünün içinde şu jar dosyası olmalı:
+  mysql-connector-j-8.x.x.jar
+
+Eğer yoksa indir:
+  https://dev.mysql.com/downloads/connector/j/
+  → "Operating System" → "Platform Independent"
+  → .zip dosyasını indir, içindeki jar'ı "lib/" klasörüne kopyala.
+
+
+ADIM 5 — NetBeans'te aç ve çalıştır
+-----------------------------------
+1) NetBeans'i aç
+2) File → New Project
+3) Sol tarafta "Java with Ant" → "Java Project with Existing Sources"
+4) Next
+5) Project Name: HaliSahaOrganizator
+   Project Folder: bu klasörü seç
+6) Next
+7) "Source Package Folders" altında "Add Folder" → "src" klasörünü seç
+8) Finish
+
+Sonra JDBC sürücüsünü classpath'e ekle:
+  - Sol panelde projeye sağ tıkla → Properties
+  - Libraries sekmesi → Add JAR/Folder
+  - "lib/mysql-connector-j-8.x.x.jar" dosyasını seç → OK
+
+Çalıştır:  F6 tuşu  (ya da yeşil ▶ Run Project düğmesi)
+
+
+BAŞARILI ÇALIŞMA NASIL ANLAŞILIR?
+---------------------------------
+- "Halı Saha Organizatör" başlıklı pencere açılır
+- Sol-alt köşede YEŞİL yazıyla "MySQL: Bağlı" görünür
+- "Oyuncular" sekmesinde 8 örnek oyuncu listelenir
+- "Takımlar" sekmesinde 2 takım görünür
+- "Maçlar" sekmesinde 2 örnek maç vardır
+
+
+SORUN GİDERME
+-------------
+| Belirti                                      | Çözüm                                              |
+|----------------------------------------------|----------------------------------------------------|
+| Sol-altta KIRMIZI "Bağlantı yok"             | MySQL çalışmıyor / şifre yanlış (config.properties)|
+| ClassNotFoundException: com.mysql.cj.jdbc... | JDBC jar classpath'te değil (ADIM 5'i tekrar yap)  |
+| "Unknown database 'halisaha_db'"             | ADIM 2 atlanmış — schema.sql'i çalıştır            |
+| Türkçe karakterler bozuk (?ğ?ş?)             | phpMyAdmin'de "SET NAMES utf8mb4;" çalıştır, sonra |
+|                                              | schema.sql'i yeniden import et                     |
+
+
+KULLANIM
+--------
+Oyuncular sekmesi:
+  Ekle → form aç, doldur, Kaydet
+  Düzenle → tablodan satır seç, Düzenle düğmesi
+  Sil → satır seç, Sil düğmesi (onay sorulur)
+  Ara kutusuna isim yaz → anlık filtreleme
+
+Takımlar sekmesi:
+  "Yeni Takım" → takım oluştur
+  Soldaki listeden takım seç
+  Sağda "Kadrodaki" ve "Kadro Dışı" oyuncular görünür
+  << "Kadroya Al"   /   >> "Kadrodan Çıkar"
+
+Maçlar sekmesi:
+  Ekle → maç planla (tarih, takımlar, skor, durum)
+  Üstteki durum filtresi ile listeyi süz
+  Düzenle / Sil aynı şekilde çalışır
+
+
+==============================================================
+Sorun çıkarsa: README.md dosyasında daha detaylı bilgi var.
+==============================================================

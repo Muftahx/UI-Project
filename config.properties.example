@@ -1,0 +1,6 @@
+# Veritabanı bağlantı ayarları — bu dosyayı "config.properties" olarak kopyala ve kendi MySQL bilgilerinle doldur.
+db.host=localhost
+db.port=3306
+db.name=halisaha_db
+db.user=root
+db.password=
